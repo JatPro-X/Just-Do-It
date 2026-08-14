@@ -3,108 +3,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JATPRO-X</title>
-    <link rel="icon" type="image/x-icon" href="/JatPro-X.jpg">
+    <title>Just Do It</title>
+    <link rel="stylesheet" href="app.css">
 </head>
 <body>
-
-    <style>
-        table {
-            font-family: arial, sans-serif;
-            border-collapse: collapse;
-            width: 50%;
-            align-content: center;
-        }
-
-        td, th {
-            border: 1px solid #dddddd;
-            text-align: left;
-            padding: 8px;
-        }
-
-        tr:nth-child(even) {
-            background-color: #dddddd;
-        }
-    </style>
-      <h1 style="color: blue; text-align: center;" >My First Day 1 Of Learning</h1>
-
-      <p>Hello today i start a remarkable journey with Tabe Rickson Learning web DEVELOMENT </p>
-              
-         <p>1 of the leading website good for web Dev is <span class="box 1">W3school</span> just click on the button below</p>
-      <a  title="link to w3schools" href="https://www.w3schools.com"><button>Visit W3Schools</button></a>
-
-      <p>some of my goals and targets in the career </p>
-
-      <ul>
-        <li>Web development</li>
-        <li>AI authomation</li>
-        <li>scripting</li>
-        <li>database management</li>
-        <li>MT4 indicator develoment</li><br/>
-            <ol>
-                <li>MT4 indicator development</li>
-                <li>MT4 strategy develoment</li>
-                <li>MT4 plugin development</li>
-            </ol>
-
-        <p style="color: blueviolet;">HERE ARE THE PLANS IN THE IMAGE</p>
-
-        <img title="Jatpro" src="JatPro-X.jpg" height="250" width="250">
-        <img src="https://www.taberickson.com/tabe-rickson-portrait-dark-hq.webp" height="250" width="250">
-        <a href="/main.html" style="color: blueviolet;">Click here to go to the main page</a>
-        <a href="https://taberickson.com" target="_blank" style="color: blueviolet;">Click here to go to the index page</a>
-        <hr>
-        <p title="Hello world!">Hello world!</p>
-      </ul>
-
-      <div style="color: blueviolet; padding-left: 35px; ">
-          <i>italic text</i>
-          <br
-          <b>bold text</b>
-          <br>
-          <strong>strong text</strong>
-          <br>
-          <u>underlined text</u>
-          <br>
-          <em>emphasized text</em>
-          <br>
-          <small style="color: tomato;">small text</small>
-          <br>
-          <mark>marked text</mark>
-          <br>
-          <sub>subscript text</sub>
-          <br>
-          <ins>inserted text</ins>
-          <br>
-          <del>deleted text</del>
+   <header class="header">
+      <div class="container" >
+          <h1 class="logo">✅Just Do It</h1>
+          <p >🙍 Student</p>
       </div>
+   </header>
 
-        <p> quote from jat</p>
+   <main class="main">
+      <section class="welcome">
+          <h2>Good Morning 👋!</h2>
+          <p>What do you need to get done today? </p>
+      </section>
 
-        <blockquote>
-            lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-        </blockquote>
-      
+      <section class="task-input">
+          <input type="text" 
+          placeholder="What do you need to get done today?" 
+          id="taskInput"
+          >
+          <button id="addTask">+ Add Tasks</button>
+      </section>
+      <section class="stats">
+           <div class="stats-card">
+               <p>📋</p>
+               <h3 id="totalTasks">0</h3>
+               <p>Total Tasks</p>
+           </div>
+           <div class="stats-card">
+                <p>✅</p>
+               <h3 id="completedTasks">0</h3>
+               <p>Completed Task</p>
+           </div>
+           <div class="stats-card">
+                <p>⏳</p>
+               <h3 id="remainingTasks">0</h3>
+               <p>Remaining Tasks</p>
+           </div>
+       </section>
+       <section class="task-section">
+          <div class="task-header">
+            <h2>My task</h2>
+             <select id="taskFilter">
+                <option value="all">All</option>
+                <option value="completed">Completed</option>
+                <option value="remaining">Remaining</option>
+             </select>
+          </div>
+          <ul id="taskList"></ul>
+          <div id="empty-state">
+              <h3>No tasks to display</h3>
+              <p>Add your first task!</p>
+          </div>
+        </section>
+        
+   </main>
 
-
-        <table>
-            <tr>
-                <th>Company</th>
-                <th>Contact</th>
-                <th>Country</th>
-            </tr>
-            <tr>
-                <td>Alfreds Futterkiste</td>
-                <td>Ingrid Bergman</td>
-                <td>Germany</td>
-            </tr>
-            <tr>
-                <td>Centro Comercial Moctezuma</td>
-                <td>Francisco Chang</td>
-                <td>Mexico</td>
-            </tr>
-        </table>
-
-
+    <script src="app.js"></script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
 </body>
 </html>
